@@ -21,6 +21,10 @@ header p{margin:6px 0 0;opacity:.9;font-size:.95rem;white-space:pre-line}
 .contact a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:7px 12px;border-radius:999px;font-size:.9rem}
 .adminbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff8e6;border:1px solid #f1dca4;border-radius:var(--r);padding:10px;margin:14px 0 0}
 .adminbar b{margin-right:auto;font-size:.9rem}
+.banner{display:block;margin:14px 0 0}
+.banner img{display:block;width:100%;max-height:520px;object-fit:contain;background:#fff;border-radius:var(--r);border:1px solid var(--line)}
+.callbar{display:flex;gap:8px;margin:12px 0 0}
+.callbar a{flex:1}
 .tools{margin:14px 0 8px}
 .tools input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);font-size:1rem;background:#fff}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
@@ -94,6 +98,7 @@ textarea{min-height:90px;resize:vertical}
 </header>
 
 <main class="wrap">
+  <a class="banner" href="banner.jpg" target="_blank" rel="noopener"><img src="banner.jpg" alt="Cilmi iyo Ogaal, gaadiidka" onerror="this.parentNode.remove()"></a>
   <div class="adminbar" id="adminbar" hidden>
     <b>Maamulka</b>
     <button class="btn" id="addBtn">+ Ku dar alaab</button>
@@ -105,7 +110,7 @@ textarea{min-height:90px;resize:vertical}
   <section class="grid" id="grid"><div class="loading">Waa la soo rarayaa...</div></section>
 </main>
 
-<footer><button id="lockBtn" title="Maamulka" aria-label="Maamulka">⚙</button></footer>
+<footer><div class="wrap" id="footContact" style="margin-bottom:10px;color:var(--mut);font-size:.95rem"></div><button id="lockBtn" title="Maamulka" aria-label="Maamulka">⚙</button></footer>
 
 <!-- Faahfaahinta alaabta -->
 <dialog id="dView"><div class="dlg" id="viewBody"></div></dialog>
@@ -149,7 +154,7 @@ textarea{min-height:90px;resize:vertical}
   <label for="sAbout">Qoraal gaaban (meesha, saacadaha, iwm)</label>
   <textarea id="sAbout" maxlength="400"></textarea>
   <label for="sPhone">Lambarka WhatsApp (oo leh koodhka dalka)</label>
-  <input type="tel" id="sPhone" maxlength="20" placeholder="tusaale: 9665xxxxxxxx">
+  <input type="tel" id="sPhone" maxlength="20" placeholder="tusaale: 252907780088">
   <label for="sFb">Link-ga Facebook (group ama page)</label>
   <input type="url" id="sFb" maxlength="300" placeholder="https://facebook.com/...">
   <div class="row"><button class="btn" id="saveSet" type="submit">Kaydi</button><button class="btn light" type="button" data-close>Ka noqo</button></div>
@@ -161,6 +166,7 @@ textarea{min-height:90px;resize:vertical}
 (() => {
 "use strict";
 const NEW_DAYS = 3;
+const DEF = { phone: "252907780088", about: "Shirkadda gaadiidka. Waxaan ku siinaynaa adeegyo gaadiid oo tayo leh, si degdeg ah, uguna habboon baahiyahaaga." };
 const S = { data: { settings: {}, items: [] }, tab: "avail", q: "", admin: false, previews: {}, branch: null, editing: null, keep: [], adds: [] };
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -290,9 +296,10 @@ function ago(t) {
   const m = Math.floor(d / 30);
   return m === 1 ? "Bil ka hor" : m + " bilood ka hor";
 }
+const fmtPhone = p => p.startsWith("252") && p.length === 12 ? "+252 " + p.slice(3, 5) + " " + p.slice(5) : "+" + p;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function waLink(it) {
-  const p = (S.data.settings.phone || "").replace(/\D/g, "");
+  const p = (S.data.settings.phone || DEF.phone).replace(/\D/g, "");
   if (!p) return null;
   const txt = "Asc, waxaan xiiseynayaa: " + it.title + (it.price ? " (" + it.price + ")" : "") + ". Weli ma yaal?";
   return "https://wa.me/" + p + "?text=" + encodeURIComponent(txt);
@@ -303,13 +310,15 @@ function renderHead() {
   const s = S.data.settings;
   const name = s.name || "Cilmi iyo Ogaal";
   $("storeName").textContent = name; document.title = name;
-  $("storeAbout").textContent = s.about || "";
+  $("storeAbout").textContent = s.about || DEF.about;
   const c = $("contact"); c.replaceChildren();
-  const p = (s.phone || "").replace(/\D/g, "");
+  const p = (s.phone || DEF.phone).replace(/\D/g, "");
   if (p) {
     const a = el("a", null, "💬 WhatsApp"); a.href = "https://wa.me/" + p; a.target = "_blank"; a.rel = "noopener"; c.append(a);
-    const t = el("a", null, "📞 Wac"); t.href = "tel:+" + p; c.append(t);
+    const t = el("a", null, "📞 " + fmtPhone(p)); t.href = "tel:+" + p; c.append(t);
   }
+  const fc = $("footContact"); fc.replaceChildren();
+  if (p) { fc.append("Nala soo xiriir: "); const fa = el("a", null, fmtPhone(p)); fa.href = "tel:+" + p; fa.style.color = "var(--ac)"; fa.style.fontWeight = "700"; fc.append(fa); }
   if (/^https:\/\//.test(s.facebook || "")) { const f = el("a", null, "Facebook"); f.href = s.facebook; f.target = "_blank"; f.rel = "noopener"; c.append(f); }
 }
 function renderTabs() {

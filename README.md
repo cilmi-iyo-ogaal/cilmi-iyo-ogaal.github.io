@@ -1,3 +1,3 @@
 # Cilmi iyo Ogaal
 
-https://cirday.github.io/cilmi-iyo-ogaal/
+https://cilmi-iyo-ogaal.github.io/

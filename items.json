@@ -5,5 +5,18 @@
   "phone": "",
   "facebook": ""
  },
- "items": []
+ "items": [
+  {
+   "id": "mxae6i0xg8cn",
+   "title": "Hhahah",
+   "price": "300",
+   "desc": "2 bar",
+   "images": [
+    "images/mxae6i0xg8cn-mxae6i0y6w4f.jpg"
+   ],
+   "status": "available",
+   "created": 1796473909545,
+   "soldAt": null
+  }
+ ]
 }

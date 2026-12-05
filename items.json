@@ -5,18 +5,5 @@
   "phone": "",
   "facebook": ""
  },
- "items": [
-  {
-   "id": "mx9wlgslkq8o",
-   "title": "Gaari wanaagsan",
-   "price": "200",
-   "desc": "Garoowe",
-   "images": [
-    "images/mx9wlgslkq8o-mx9wlgsmcuds.jpg"
-   ],
-   "status": "sold",
-   "created": 1796444374391,
-   "soldAt": 1796444389729
-  }
- ]
+ "items": []
 }

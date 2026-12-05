@@ -5,5 +5,18 @@
   "phone": "",
   "facebook": ""
  },
- "items": []
+ "items": [
+  {
+   "id": "mxaf1bcsq6dw",
+   "title": "Bm",
+   "price": "20000 $",
+   "desc": "Ghjkhfjhkhkjj",
+   "images": [
+    "images/mxaf1bcsq6dw-mxaf1bcs53ut.jpg"
+   ],
+   "status": "available",
+   "created": 1796475346732,
+   "soldAt": null
+  }
+ ]
 }
